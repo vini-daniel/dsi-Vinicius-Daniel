@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Estacionamento</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        a {
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .excluir {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sistema de Estacionamento</h1>
+
+        <h2>Cadastro de veículos</h2>
+
+        <form th:action="@{/carros/salvar}"
+              th:object="${carro}"
+              method="post">
+
+            <label>Placa:</label>
+            <input type="text"
+                   th:field="*{placa}"
+                   maxlength="7"
+                   placeholder="Ex: ABC1234"
+                   required>
+
+            <label>Cor:</label>
+            <input type="text"
+                   th:field="*{cor}"
+                   placeholder="Ex: Preto"
+                   required>
+
+            <label>Descrição:</label>
+            <input type="text"
+                   th:field="*{descricao}"
+                   placeholder="Ex: Honda Civic"
+                   required>
+
+            <button type="submit">Salvar veículo</button>
+
+        </form>
+
+        <h2>Veículos cadastrados</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Cor</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="carroItem : ${carros}">
+
+                    <td th:text="${carroItem.placa}"></td>
+                    <td th:text="${carroItem.cor}"></td>
+                    <td th:text="${carroItem.descricao}"></td>
+
+                    <td>
+                        <a th:href="@{/carros/editar/{placa}(placa=${carroItem.placa})}">
+                            Editar
+                        </a>
+
+                        <a class="excluir"
+                           th:href="@{/carros/excluir/{placa}(placa=${carroItem.placa})}"
+                           onclick="return confirm('Deseja realmente excluir este veículo?')">
+                            Excluir
+                        </a>
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
